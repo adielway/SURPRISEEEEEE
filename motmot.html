@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Monthsary</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        color: #ffffff;
+        text-align: center;
+        overflow: hidden;
+        background: radial-gradient(circle at top, #89a8ff, #1a2350);
+    }
+
+    /* NIGHT SKY STARS */
+    .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: twinkle 2s infinite ease-in-out alternate;
+        z-index: 0;
+    }
+
+    @keyframes twinkle {
+        0% { opacity: 0.2; transform: scale(0.8); }
+        100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* MOON */
+    .moon {
+        position: absolute;
+        top: 40px;
+        right: 50px;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, #ffffd9, #ffe9a6, #ffe27f);
+        border-radius: 50%;
+        box-shadow: 0 0 20px #fff6ce, 0 0 60px #ffe8a3;
+        z-index: 1;
+    }
+
+    /* Fireflies */
+    .firefly {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: #ffe88a;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #ffe88a;
+        animation: float 5s infinite ease-in-out alternate,
+                   blink 1.5s infinite ease-in-out alternate;
+        opacity: 0.8;
+        z-index: 1;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0) translateX(0); }
+        to { transform: translateY(-50px) translateX(30px); }
+    }
+
+    @keyframes blink {
+        from { opacity: 0.2; }
+        to { opacity: 1; }
+    }
+
+    /* Glowing Title */
+    .glowTitle {
+        font-size: 34px;
+        margin-top: 50px;
+        animation: titleGlow 2s infinite alternate;
+        z-index: 2;
+        position: relative;
+    }
+
+    @keyframes titleGlow {
+        0% { text-shadow: 0 0 8px #8ab4ff, 0 0 14px #ffe88a; }
+        100% { text-shadow: 0 0 14px #6ea2ff, 0 0 22px #ffe270; }
+    }
+
+    /* Typing Message Glow */
+    #typedMessage {
+        font-size: 20px;
+        width: 80%;
+        margin: 20px auto;
+        min-height: 120px;
+        white-space: pre-line;
+        color: #e8ecff;
+        padding: 20px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 2px solid transparent;
+        backdrop-filter: blur(4px);
+        transition: opacity 1.5s ease, box-shadow 0.3s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .glow {
+        animation: glowPulse 1.5s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+        0% { box-shadow: 0 0 12px #8ab4ff, 0 0 18px #ffe88a; border-color: #90b8ff; }
+        100% { box-shadow: 0 0 20px #6ea2ff, 0 0 28px #ffe270; border-color: #ffe270; }
+    }
+
+    /* Countdown Box */
+    .countdown-box {
+        margin-top: 30px;
+        padding: 20px;
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        border-left: 6px solid #ffe27b;
+        border-right: 6px solid #ffe27b;
+        backdrop-filter: blur(3px);
+        z-index: 2;
+        position: relative;
+        transition: opacity 1.5s ease;
+    }
+
+    /* Video hidden initially */
+    #videoContainer {
+        opacity: 0;
+        transition: opacity 2s ease;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 3;
+    }
+
+    video {
+        width: 85%;
+        max-height: 85%;
+        border-radius: 12px;
+        box-shadow: 0 0 20px black;
+    }
+
+    #tapToStart {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    z-index: 9999;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+}
+
+</style>
+</head>
+<body>
+
+<div class="moon"></div>
+<div id="tapToStart">Double tap po please hehe💙💛</div>
+
+
+<!-- AUTO PLAY MUSIC -->
+<audio id="bgm" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<h2 class="glowTitle">HAPPY 3RD MONTHSARY LOVEE!! 💙💛</h2>
+
+<div id="typedMessage"></div>
+
+<div class="countdown-box" id="countBox">
+    <h3>Countdown to Our Next Monthsary</h3>
+    <div class="timer" id="countdown"></div>
+</div>
+
+<!-- Hidden Video -->
+<div id="videoContainer">
+    <video id="finalVideo" controls>
+        <source src="coj.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+let music = document.getElementById('bgm');
+music.volume = 0.5;
+
+document.getElementById("tapToStart").onclick = function () {
+    music.play().catch(()=>{});
+    this.style.opacity = 0;
+    setTimeout(() => this.style.display = "none", 500);
+};
+
+// Try autoplay (some browsers require interaction)
+window.addEventListener('load', () => {
+    const music = document.getElementById('bgm');
+    music.volume = 0.5;
+    music.play().catch(()=>{});
+});
+
+// Typing message animation
+const message =
+"Hey love! Happy 3rd Monthsaryyy! omg ang tagal na natin huehue, I thought it was just yesterday.\n\n" +
+"Thank you for everything—for your effort, your patience, your care, and all the love you’ve given me since day one. " +
+"I’m so grateful for you every single day. I love you so much, more than I can ever explain.\n\n" +
+"Even with our ups and downs, you still chose to stay. You loved me through every version of myself, " +
+"and you continue to love the real me. That means everything. Here’s to more months, more memories, and more us.";
+
+let index = 0;
+let typingBox = document.getElementById("typedMessage");
+let countBox = document.getElementById("countBox");
+typingBox.classList.add("glow");
+
+function typeMessage() {
+    if (index < message.length) {
+        typingBox.innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeMessage, 45);
+    } else {
+        typingBox.classList.remove("glow");
+
+        // Fade away the content after 2 seconds
+        setTimeout(() => {
+            typingBox.style.opacity = 0;
+            countBox.style.opacity = 0;
+            document.querySelector(".glowTitle").style.opacity = 0;
+
+            // Show video after fade
+            setTimeout(() => {
+                document.getElementById("videoContainer").style.opacity = 1;
+                document.getElementById("finalVideo").play();
+            }, 2000);
+
+        }, 2000);
+    }
+}
+typeMessage();
+
+// Monthly countdown
+function getNextMonthsary() {
+    let now = new Date();
+    let year = now.getFullYear();
+    let month = now.getMonth();
+    let next = new Date(year, month, 14);
+    if (now > next) next = new Date(year, month + 1, 14);
+    return next;
+}
+
+function updateCountdown() {
+    let next = getNextMonthsary();
+    let now = new Date();
+    let diff = next - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdown").textContent = "It’s our monthsary today! 💛💙";
+        return;
+    }
+
+    let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    let mins = Math.floor((diff / (1000 * 60)) % 60);
+    let secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").textContent =
+        `${days}d ${hours}h ${mins}m ${secs}s`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Stars
+for (let i = 0; i < 60; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (1 + Math.random() * 2) + "s";
+    document.body.appendChild(star);
+}
+
+// Fireflies
+for (let i = 0; i < 25; i++) {
+    let f = document.createElement("div");
+    f.className = "firefly";
+    f.style.top = Math.random() * 100 + "vh";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.animationDuration = (4 + Math.random() * 3) + "s";
+    f.style.animationDelay = (Math.random() * 5) + "s";
+    document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
