@@ -163,6 +163,87 @@
     backdrop-filter: blur(4px);
 }
 
+    /* ---------- RESPONSIVE DESIGN ---------- */
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .moon {
+        width: 80px;
+        height: 80px;
+        top: 20px;
+        right: 20px;
+    }
+
+    .glowTitle {
+        font-size: 22px;
+        margin-top: 30px;
+    }
+
+    #typedMessage {
+        width: 90%;
+        font-size: 16px;
+        padding: 15px;
+    }
+
+    .countdown-box {
+        width: 85%;
+        padding: 15px;
+    }
+
+    .timer {
+        font-size: 20px;
+    }
+
+    video {
+        width: 95%;
+        max-height: 70%;
+    }
+
+    #tapToStart {
+        font-size: 18px;
+    }
+}
+
+/* Tablets */
+@media (min-width: 600px) and (max-width: 1000px) {
+
+    .glowTitle {
+        font-size: 28px;
+    }
+
+    #typedMessage {
+        width: 85%;
+        font-size: 18px;
+    }
+
+    .countdown-box {
+        width: 70%;
+    }
+
+    video {
+        width: 90%;
+        max-height: 80%;
+    }
+}
+
+/* Large screens (desktops) */
+@media (min-width: 1000px) {
+
+    .glowTitle {
+        font-size: 34px;
+    }
+
+    #typedMessage {
+        width: 70%;
+    }
+
+    video {
+        width: 85%;
+    }
+}
+
+
 </style>
 </head>
 <body>
@@ -303,3 +384,4 @@ for (let i = 0; i < 25; i++) {
 
 </body>
 </html>
+
